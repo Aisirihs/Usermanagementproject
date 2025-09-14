@@ -1,0 +1,10 @@
+name: UserStatsMetric
+version: 1.0
+enabled: true
+jmx:
+  - object_name: com.example.usermanager.jmx:type=UserStats
+    root_metric_name: UserStats
+    metrics:
+      - attributes: ActiveUserCount
+        type: simple
+      

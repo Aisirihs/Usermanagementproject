@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- This is an example of a custom instrumentation extension XML file. -->
+
+<extension xmlns="https://newrelic.com/docs/java/xsd/v1.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="newrelic-extension extension.xsd " name="extension-example"
+	version="1.0" enabled="true">
+	<instrumentation>
+
+		<!-- This point cut instruments some of the methods in the class com.sample.SampleArrayList. -->
+		<pointcut transactionStartPoint="false"
+			excludeFromTransactionTrace="false" ignoreTransaction="false">
+			<className>com.example.usermanager.CustomInstrumentationTest</className>
+			<!-- Instruments the method clear() -->
+			<method>
+				<name>printMessage</name>
+				<parameters />
+				<!-- The parameters node should be specified if there are no input parameters 
+					and you only want to match clear(). Not specifying the parameters node will 
+					match all methods named clear on the class regardless of the input parameters. 
+					In other words it would match clear(int) clear(long) clear(int, long). -->
+			</method>
+			<!-- Instruments the method Object get(int index) -->
+			
+			<!-- Instruments the method boolean addAll(int index, Collection c) -->
+			
+		</pointcut>
+
+		<!-- This point cut instruments some of the methods in the class com.sample.SampleString. -->
+		<pointcut transactionStartPoint="true">
+		
+		</pointcut>
+
+
+		<!-- This point cut instruments all of the methods in the class com.sample.SampleString 
+			that are named startsWith, ignoring the input parameters and return type. -->
+	
+
+
+		<!-- This point cut instruments the method startsWith in the class com.sample.SampleString. 
+			By adding the <nameTransaction/> element, the class and method specified 
+			in this pointcut will be used to name transactions which hit this pointcut. 
+			Without this, the default convention is to name transctions with the class 
+			and method from the transaction start point. -->
+		
+</extension>
