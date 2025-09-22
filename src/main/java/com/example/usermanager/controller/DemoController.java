@@ -19,7 +19,7 @@ public class DemoController {
       Map<String, String> attrs = new HashMap<>();
       attrs.put("where", "catch");
       attrs.put("note", "division by zero");
-      NewRelic.noticeError(e, attrs, true);   // <-- important
+     NewRelic.noticeError(e, attrs, true);   // <-- important
       return "Handled in catch; marked expected";
     }
   }
